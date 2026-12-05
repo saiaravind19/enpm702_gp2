@@ -1,0 +1,57 @@
+# R2: parameters for the stand-in robot of GP1 (Week 1).
+# Load it with: ros2 launch gp2_patrol stand_in_launch.py
+# or: ros2 run gp2_patrol <exe> --ros-args --params-file <this file>
+#
+# Every value with a decimal point is a double: write 2.0, not 2, or the node
+# refuses the parameter (an integer array is not a double array).
+
+# Read by every node, so all of them use the same checkpoint table.
+/**:
+  ros__parameters:
+    use_sim_time: false
+    # The GP1 checkpoint table, visited in this order.
+    checkpoint_ids: [1, 2, 3, 4]
+    # 0 = room, 1 = door.
+    kind: [0, 0, 1, 1]
+    x: [2.0, 2.0, 0.0, 0.0]
+    y: [0.0, 2.0, 2.0, 4.0]
+    # The stand-in has no walls: each heading faces the next leg of the patrol.
+    heading: [1.5708, 3.1416, 1.5708, 1.5708]
+    # Range of a closed door in front of a door checkpoint (the stand-in returns
+    # 0.6 m). Not used at a room.
+    doorway_distance_m: [0.0, 0.0, 0.6, 0.6]
+    # Straight ahead in scan: the stand-in's middle beam is at 0 rad.
+    scan_forward_angle_rad: 0.0
+    # Half angle of the cone of beams that is averaged (controller and mission).
+    cone_half_angle_deg: 10.0
+
+controller_node:
+  ros__parameters:
+    # The stand-in robot of GP1 subscribes to cmd_vel as a Twist.
+    cmd_vel_stamped: false
+    kp_linear: 0.8
+    kp_angular: 1.5
+    max_linear_mps: 0.5
+    max_angular_rps: 1.0
+    distance_tolerance_m: 0.04
+    yaw_tolerance_rad: 0.025
+    stop_range_m: 0.35
+    goal_timeout_s: 90.0
+
+mission_node:
+  ros__parameters:
+    door_tolerance_m: 0.4
+    blocked_range_m: 1.0
+    # No logical camera on the stand-in: the reports carry no objects.
+    camera_max_age_s: 1.0
+
+operator_node:
+  ros__parameters:
+    # Seconds after the node clock starts.
+    resume_time_s: 3.0
+    pause_time_s: 8.0
+    resume_again_time_s: 12.0
+
+checkpoint_frames_node:
+  ros__parameters:
+    parent_frame: odom
