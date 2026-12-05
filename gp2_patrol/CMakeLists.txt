@@ -29,14 +29,14 @@ find_package(gp2_interfaces REQUIRED)
 
 include_directories(include)
 
-# TODO (R3): needs patrol_status_main.cpp and patrol_status_node.cpp.
-# add_executable(patrol_status_exe src/patrol_status_main.cpp
-#   src/patrol_status_node.cpp)
-# ament_target_dependencies(patrol_status_exe rclcpp gp2_interfaces)
+# R3: the patrol status (paused or not), from patrol_command.
+add_executable(patrol_status_exe src/patrol_status_main.cpp
+  src/patrol_status_node.cpp)
+ament_target_dependencies(patrol_status_exe rclcpp gp2_interfaces)
 
-# TODO (R3): needs operator_main.cpp and operator_node.cpp.
-# add_executable(operator_exe src/operator_main.cpp src/operator_node.cpp)
-# ament_target_dependencies(operator_exe rclcpp gp2_interfaces)
+# R3: the operator, RESUME / PAUSE / RESUME at set times.
+add_executable(operator_exe src/operator_main.cpp src/operator_node.cpp)
+ament_target_dependencies(operator_exe rclcpp gp2_interfaces)
 
 # TODO (R4): needs controller_main.cpp and controller_node.cpp.
 # add_executable(controller_exe src/controller_main.cpp src/controller_node.cpp)
@@ -50,15 +50,15 @@ include_directories(include)
 # ament_target_dependencies(mission_exe rclcpp geometry_msgs sensor_msgs std_msgs
 #   tf2_ros tf2_geometry_msgs ros_gz_interfaces gp2_interfaces)
 
-# TODO (R7): needs checkpoint_frames_main.cpp and checkpoint_frames_node.cpp.
-# add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
-#   src/checkpoint_frames_node.cpp)
-# ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
+# R7: one static frame per checkpoint.
+add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
+  src/checkpoint_frames_node.cpp)
+ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
 
-# TODO (R3 to R7): uncomment, and delete the executables you have not written yet.
-# install(TARGETS patrol_status_exe operator_exe controller_exe mission_exe
-#   checkpoint_frames_exe
-#   DESTINATION lib/${PROJECT_NAME})
+# The executables written so far, so that ros2 run and ros2 launch find them.
+# B adds controller_exe, C adds mission_exe.
+install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe
+  DESTINATION lib/${PROJECT_NAME})
 
 # R2: your YAML files go in config/. R9: your launch file goes in launch/.
 install(DIRECTORY launch config
