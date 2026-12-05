@@ -1,0 +1,64 @@
+# R2: parameters for the ROSbot in Gazebo (Week 2), patrol world and swapped world.
+# Load it with: ros2 launch gp2_patrol gp2_launch.py
+#
+# Every value with a decimal point is a double: write 5.0, not 5.
+
+# Read by every node, so all of them use the same checkpoint table.
+/**:
+  ros__parameters:
+    # Gazebo publishes /clock: now() is the simulation time in every node.
+    use_sim_time: true
+    # The four checkpoints of the patrol world (The World, in the assignment).
+    checkpoint_ids: [1, 2, 3, 4]
+    # 0 = room, 1 = door.
+    kind: [0, 0, 1, 1]
+    x: [5.0, 9.5, 12.0, 3.0]
+    y: [-0.5, -1.4, 0.4, 0.4]
+    # East 0, south -pi/2, north +pi/2: each checkpoint faces its door or room.
+    heading: [0.0, -1.5708, 1.5708, 1.5708]
+    # Lidar range of a closed door in front of a door checkpoint. Not used at a room.
+    doorway_distance_m: [0.0, 0.0, 1.55, 1.55]
+    # R8: the ROSbot's lidar frame is turned by 180 degrees, so straight ahead
+    # is at +pi (and -pi) in scan.
+    scan_forward_angle_rad: 3.14159265
+    # Half angle of the cone of beams that is averaged (controller and mission).
+    cone_half_angle_deg: 10.0
+
+controller_node:
+  ros__parameters:
+    # R8: the ROSbot's cmd_vel takes geometry_msgs/msg/TwistStamped.
+    cmd_vel_stamped: true
+    kp_linear: 0.8
+    kp_angular: 1.5
+    max_linear_mps: 0.5
+    max_angular_rps: 1.0
+    distance_tolerance_m: 0.04
+    yaw_tolerance_rad: 0.025
+    stop_range_m: 0.35
+    goal_timeout_s: 90.0
+
+mission_node:
+  ros__parameters:
+    door_tolerance_m: 0.4
+    blocked_range_m: 1.0
+    # R10: the logical camera.
+    camera_frame: logical_camera_link
+    odom_frame: odom
+    camera_max_age_s: 1.0
+    # Model names that start with one of these are not objects: walls, the
+    # floor pads, the doors, the floor, the fixed camera and the robot itself
+    # (names read with ros2 topic echo /logical_camera in both worlds).
+    non_object_prefixes: ["wall_", "checkpoint_pad_", "door_", "floor",
+                          "patrol_cam", "rosbot", "logical_camera_rig", "ground_plane"]
+
+operator_node:
+  ros__parameters:
+    # Seconds of simulation time after the node clock starts (Gazebo needs
+    # about 40 s of wall time to start; the clock starts with it).
+    resume_time_s: 10.0
+    pause_time_s: 25.0
+    resume_again_time_s: 30.0
+
+checkpoint_frames_node:
+  ros__parameters:
+    parent_frame: odom

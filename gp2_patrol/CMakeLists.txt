@@ -50,15 +50,15 @@ include_directories(include)
 # ament_target_dependencies(mission_exe rclcpp geometry_msgs sensor_msgs std_msgs
 #   tf2_ros tf2_geometry_msgs ros_gz_interfaces gp2_interfaces)
 
-# TODO (R7): needs checkpoint_frames_main.cpp and checkpoint_frames_node.cpp.
-# add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
-#   src/checkpoint_frames_node.cpp)
-# ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
+# R7: one static frame per checkpoint.
+add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
+  src/checkpoint_frames_node.cpp)
+ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
 
-# TODO (R3 to R7): uncomment, and delete the executables you have not written yet.
-# install(TARGETS patrol_status_exe operator_exe controller_exe mission_exe
-#   checkpoint_frames_exe
-#   DESTINATION lib/${PROJECT_NAME})
+# The executables written so far, so that ros2 run and ros2 launch find them.
+# B adds controller_exe, C adds mission_exe.
+install(TARGETS checkpoint_frames_exe
+  DESTINATION lib/${PROJECT_NAME})
 
 # R2: your YAML files go in config/. R9: your launch file goes in launch/.
 install(DIRECTORY launch config
