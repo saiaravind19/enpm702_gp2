@@ -4,10 +4,9 @@
   <name>gp2_patrol</name>
   <version>0.0.0</version>
   <description>GP2 Patrol and Inspect in Gazebo: topics, a controller with a proportional controller, the mission, checkpoint frames and the operator.</description>
-  <!-- TODO: replace these three lines with each team member's name and email. -->
-  <maintainer email="member1@umd.edu">TODO Member 1</maintainer>
-  <maintainer email="member2@umd.edu">TODO Member 2</maintainer>
-  <maintainer email="member3@umd.edu">TODO Member 3</maintainer>
+  <maintainer email="sai99@umd.edu">Sai Aravind Chinthanippu</maintainer>
+  <maintainer email="smadhira@umd.edu">Sai Achyut Madhira</maintainer>
+  <maintainer email="bhaumik@umd.edu">Anirban Bhaumik</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

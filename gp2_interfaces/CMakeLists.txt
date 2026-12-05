@@ -10,18 +10,16 @@ find_package(std_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
-# TODO (R1): write the interface files and uncomment each line below as you add
-# its file. rosidl_generate_interfaces() fails with an empty list, so the call
-# below runs only when at least one file is listed: the package builds empty
-# until then.
+# R1: the seven message files in msg/. rosidl_generate_interfaces() fails with an
+# empty list, so the call below runs only when at least one file is listed.
 set(GP2_INTERFACE_FILES
-  # "msg/DetectedObject.msg"
-  # "msg/InspectionReport.msg"
-  # "msg/PatrolStatus.msg"
-  # "msg/PatrolCommand.msg"
-  # "msg/CheckpointGoal.msg"
-  # "msg/CheckpointFeedback.msg"
-  # "msg/CheckpointResult.msg"
+  "msg/DetectedObject.msg"
+  "msg/InspectionReport.msg"
+  "msg/PatrolStatus.msg"
+  "msg/PatrolCommand.msg"
+  "msg/CheckpointGoal.msg"
+  "msg/CheckpointFeedback.msg"
+  "msg/CheckpointResult.msg"
 )
 
 # Generates C++ and Python code for each interface file.
