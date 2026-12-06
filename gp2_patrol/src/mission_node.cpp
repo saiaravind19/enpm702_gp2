@@ -9,7 +9,7 @@
 #include <tf2/time.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 
-// #include "gp2_patrol/scan_cone.hpp"
+#include "gp2_patrol/scan_cone.hpp"
 
 namespace gp2_patrol {
 
@@ -21,7 +21,7 @@ void MissionNode::load_parameters() {
     checkpoints_ = declare_checkpoints(*this);
     door_tolerance_m_ = declare_parameter<double>("door_tolerance_m", 0.4);
     blocked_range_m_ = declare_parameter<double>("blocked_range_m", 1.0);
-    //cone_half_angle_rad_ = convert_deg_to_rad(declare_parameter<double>("cone_half_angle_deg", 10.0));
+    cone_half_angle_rad_ = convert_deg_to_rad(declare_parameter<double>("cone_half_angle_deg", 10.0));
     scan_forward_angle_rad_ = declare_parameter<double>("scan_forward_angle_rad", 0.0);
     camera_frame_ = declare_parameter<std::string>("camera_frame", "logical_camera_link");
     odom_frame_ = declare_parameter<std::string>("odom_frame", "odom");
@@ -118,7 +118,7 @@ void MissionNode::send_current_goal() {
 void MissionNode::inspect(const Checkpoint &checkpoint, std::uint8_t outcome) {
     std::optional<double> ahead_m{};
     if (latest_scan_.has_value()) {
-        //ahead_m = average_cone_ranges(*latest_scan_, scan_forward_angle_rad_, cone_half_angle_rad_);
+        ahead_m = average_cone_ranges(*latest_scan_, scan_forward_angle_rad_, cone_half_angle_rad_);
     } else {
         RCLCPP_WARN(get_logger(), "no scan yet: no finite range ahead");
     }
