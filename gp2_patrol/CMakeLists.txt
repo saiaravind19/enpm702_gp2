@@ -39,8 +39,8 @@ add_executable(operator_exe src/operator_main.cpp src/operator_node.cpp)
 ament_target_dependencies(operator_exe rclcpp gp2_interfaces)
 
 # TODO (R4): needs controller_main.cpp and controller_node.cpp.
-# add_executable(controller_exe src/controller_main.cpp src/controller_node.cpp)
-# ament_target_dependencies(controller_exe rclcpp geometry_msgs nav_msgs
+add_executable(controller_exe src/controller_main.cpp src/controller_node.cpp)
+ament_target_dependencies(controller_exe rclcpp geometry_msgs nav_msgs
 #   sensor_msgs std_msgs gp2_interfaces)
 
 # TODO (R6): needs mission_main.cpp, mission_node.cpp and patrol_log_node.cpp.
@@ -57,7 +57,7 @@ ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
 
 # The executables written so far, so that ros2 run and ros2 launch find them.
 # B adds controller_exe, C adds mission_exe.
-install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe
+install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe controller_exe
   DESTINATION lib/${PROJECT_NAME})
 
 # R2: your YAML files go in config/. R9: your launch file goes in launch/.
