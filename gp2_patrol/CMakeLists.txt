@@ -41,26 +41,26 @@ ament_target_dependencies(operator_exe rclcpp gp2_interfaces)
 # TODO (R4): needs controller_main.cpp and controller_node.cpp.
 add_executable(controller_exe src/controller_main.cpp src/controller_node.cpp)
 ament_target_dependencies(controller_exe rclcpp geometry_msgs nav_msgs
-#   sensor_msgs std_msgs gp2_interfaces)
+  sensor_msgs std_msgs gp2_interfaces)
 
-# TODO (R6): needs mission_main.cpp, mission_node.cpp and patrol_log_node.cpp.
-# R10 adds the camera: tf2_ros, tf2_geometry_msgs and ros_gz_interfaces.
-# add_executable(mission_exe src/mission_main.cpp src/mission_node.cpp
-#   src/patrol_log_node.cpp)
-# ament_target_dependencies(mission_exe rclcpp geometry_msgs sensor_msgs std_msgs
-#   tf2_ros tf2_geometry_msgs ros_gz_interfaces gp2_interfaces)
+# R6, R10: the mission and the patrol log (2-thread executor), with the camera.
+add_executable(mission_exe src/mission_main.cpp src/mission_node.cpp
+  src/patrol_log_node.cpp)
+ament_target_dependencies(mission_exe rclcpp geometry_msgs sensor_msgs std_msgs
+  tf2_ros tf2_geometry_msgs ros_gz_interfaces gp2_interfaces)
 
 # R7: one static frame per checkpoint.
 add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
   src/checkpoint_frames_node.cpp)
 ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
 
-# The executables written so far, so that ros2 run and ros2 launch find them.
+# Install the five executables so ros2 run and ros2 launch can find them.
 # B adds controller_exe, C adds mission_exe.
 install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe controller_exe
+  mission_exe
   DESTINATION lib/${PROJECT_NAME})
 
-# R2: your YAML files go in config/. R9: your launch file goes in launch/.
+# R2: the YAML files in config/. R9: the launch files in launch/.
 install(DIRECTORY launch config
   DESTINATION share/${PROJECT_NAME})
 
