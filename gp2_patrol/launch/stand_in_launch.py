@@ -42,12 +42,12 @@ def generate_launch_description():
         parameters=[params_file],
         output="screen",
     )
-   # controller = Node(
-   #     package="gp2_patrol",
-   #     executable="controller_exe",
-   #     parameters=[params_file],
-   #     output="screen",
-   # )
+    controller = Node(
+        package="gp2_patrol",
+        executable="controller_exe",
+        parameters=[params_file],
+        output="screen",
+    )
     # mission_node and patrol_log_node, in one process
     mission = Node(
         package="gp2_patrol",
@@ -66,7 +66,7 @@ def generate_launch_description():
     ld.add_action(stand_in_robot)
     ld.add_action(patrol_status)
     ld.add_action(checkpoint_frames)
-    #ld.add_action(controller)
+    ld.add_action(controller)
     ld.add_action(mission)
     ld.add_action(operator)
     return ld
