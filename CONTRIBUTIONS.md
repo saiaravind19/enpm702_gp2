@@ -38,7 +38,25 @@ TODO (B): Wrote, Tested, Reviewed.
 
 ## Anirban Bhaumik — Role C (R6, R9, R10)
 
-TODO (C): Wrote, Tested, Reviewed.
+### Wrote
+- `mission_node` (`mission_node.hpp`, `mission_node.cpp`) and `mission_main.cpp` (`mission_exe`, 2-thread `MultiThreadedExecutor`): started from the team's Claude draft, which I fixed and tested. Re-enabled the scan cone after `scan_cone.hpp` was merged. Commits `f786df8`, `9cea0b6`.
+- `patrol_log_node`: ported from GP1 (written by Sai Aravind in GP1); I added the `RESULT_NOT_REACHED` count and updated the comments for the 2-thread executor. Commit `f786df8`.
+- `launch/stand_in_launch.py` (adapted from my GP1 `patrol_launch.py`) and `launch/gp2_launch.py` (includes `gp2_bringup` with `world` and `gui`). Commits `dfcb075`, `6f68a39`, `0350e11`.
+- `CMakeLists.txt`: `mission_exe`, and the fix for `main`, where the controller's dependency line was commented out and CMake did not parse (merge commit `ca32be9`).
+- `scan_cone.hpp`: written by Sai Aravind; I committed it (co-author line) after testing it in `mission_node`. PR #3.
+- `README.md`: the Run section and the Member C section (commit `8190f6b`).
+- Code merged through PR #5 (`mission` → `main`); README and CONTRIBUTIONS in the follow-up PR.
+
+### Tested
+- Build with `-Wall -Wextra`: no warnings, five executables.
+- `patrol_log_node`: `ros2 topic pub` of a `RESULT_NOT_REACHED` report → `not reached 1`.
+- Stand-in, by hand (no controller): resume, reached, pause, cancel, resume, obstacle, door, timeout → `clear 1, blocked 1, door open 1, not reached 1`, `patrol complete`.
+- Stand-in, full patrol with the controller: pause → cancel → resume → resend; all four checkpoints reached within 0.039 m; `patrol complete`.
+- Gazebo, patrol world and swapped world (`gui:=false`): every checkpoint within 0.038 m; door and room decisions correct in both worlds; objects within 0.02 m of the world file (see the README tables). Logs kept for `evidence/`.
+
+### Reviewed
+- `scan_cone.hpp` (Sai Aravind): checked the ±π wrap, `inf` handling and the empty scan before committing it.
+- Merge of the controller (PR #4) into `mission`: found and fixed the `CMakeLists.txt` parse error on `main`.
 
 ---
 
