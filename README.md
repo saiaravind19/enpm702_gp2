@@ -9,7 +9,7 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 >
 > - **Sai Achyut Madhira:** TODO
 > - **Sai Aravind Chinthanippu:** TODO
-> - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
+> - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` and `run_demo.sh` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
 
 ---
 
@@ -94,7 +94,13 @@ ros2 launch gp2_patrol gp2_launch.py gui:=false                        # no wind
 
 ### Demo
 
-TODO (R11): `run_demo.sh`: runs one world and saves the log to `evidence/demo_<world>.log`.
+```bash
+./run_demo.sh                              # patrol world, Gazebo window
+./run_demo.sh patrol_doors_swapped false   # swapped world, no window
+./run_demo.sh stand_in                     # Week 1 stand-in, no Gazebo
+```
+
+Runs one world, saves the full log to `evidence/demo_<world>.log`, stops 5 s after `patrol complete` (or after `MAX_S` seconds, default 600), and prints a summary: operator commands, pause/cancel/resend, each checkpoint decision, the objects found and the final patrol-log counts. Exit code 0 if the patrol completed, 1 otherwise. The logs of all three runs are in `evidence/`.
 
 ---
 

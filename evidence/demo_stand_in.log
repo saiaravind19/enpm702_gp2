@@ -1,0 +1,96 @@
+[INFO] [launch]: All log files can be found below /home/anirban/.ros/log/2026-12-08-09-28-34-793811-dell-ubuntu-101920
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [stand_in_robot_exe-1]: process started with pid [101926]
+[INFO] [patrol_status_exe-2]: process started with pid [101927]
+[INFO] [checkpoint_frames_exe-3]: process started with pid [101928]
+[INFO] [controller_exe-4]: process started with pid [101929]
+[INFO] [mission_exe-5]: process started with pid [101930]
+[INFO] [operator_exe-6]: process started with pid [101931]
+[checkpoint_frames_exe-3] [INFO] [1796740115.007471079] [checkpoint_frames_node]: frame checkpoint_1 in odom: (2.00, 0.00), heading 1.57 rad
+[checkpoint_frames_exe-3] [INFO] [1796740115.007617830] [checkpoint_frames_node]: frame checkpoint_2 in odom: (2.00, 2.00), heading 3.14 rad
+[checkpoint_frames_exe-3] [INFO] [1796740115.007642611] [checkpoint_frames_node]: frame checkpoint_3 in odom: (0.00, 2.00), heading 1.57 rad
+[checkpoint_frames_exe-3] [INFO] [1796740115.007660184] [checkpoint_frames_node]: frame checkpoint_4 in odom: (0.00, 4.00), heading 1.57 rad
+[checkpoint_frames_exe-3] [INFO] [1796740115.007791480] [checkpoint_frames_node]: broadcast 4 checkpoint frames
+[operator_exe-6] [INFO] [1796740115.066925986] [operator_node]: operator schedule: RESUME at 3.0 s, PAUSE at 8.0 s, RESUME at 12.0 s
+[controller_exe-4] [INFO] [1796740115.089021348] [controller_node]: controller ready: 4 checkpoints, kp_linear 0.80, kp_angular 1.50, max 0.50 m/s and 1.00 rad/s, tolerances 0.040 m and 0.025 rad, stop below 0.35 m, timeout 90 s, cmd_vel as Twist
+[stand_in_robot_exe-1] [INFO] [1796740115.091955376] [stand_in_robot_node]: Stand-in robot ready at the origin
+[patrol_status_exe-2] [INFO] [1796740115.112537972] [patrol_status_node]: patrol status ready: patrol paused
+[mission_exe-5] [INFO] [1796740115.128569254] [mission_node]: mission ready: 4 checkpoints, waiting for the patrol to resume
+[operator_exe-6] [INFO] [1796740115.166809194] [operator_node]: operator clock started
+[controller_exe-4] [INFO] [1796740115.196628556] [controller_node]: first pose: (0.00, 0.00), yaw 0.00 rad
+[controller_exe-4] [INFO] [1796740115.292872187] [controller_node]: first scan: 3 beams, angle_min -0.1000 rad, angle_increment 0.100000 rad, straight ahead (0.0000 rad) is beam 1
+[operator_exe-6] [INFO] [1796740118.167276870] [operator_node]: sent RESUME (start patrol) at 3.0 s
+[patrol_status_exe-2] [INFO] [1796740118.167737955] [patrol_status_node]: patrol resumed (start patrol)
+[mission_exe-5] [INFO] [1796740118.168365557] [mission_node]: patrol resumed
+[mission_exe-5] [INFO] [1796740118.168647714] [mission_node]: goal sent: checkpoint 1
+[controller_exe-4] [INFO] [1796740118.170233847] [controller_node]: goal: checkpoint 1 at (2.00, 0.00), heading 1.57 rad
+[mission_exe-5] [INFO] [1796740118.637653736] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740120.637578075] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[stand_in_robot_exe-1] [INFO] [1796740121.792458354] [stand_in_robot_node]: stand-in robot near checkpoint 1
+[mission_exe-5] [INFO] [1796740122.637605238] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[operator_exe-6] [INFO] [1796740123.167153929] [operator_node]: sent PAUSE (operator pause) at 8.0 s
+[patrol_status_exe-2] [INFO] [1796740123.167468679] [patrol_status_node]: patrol paused (operator pause)
+[mission_exe-5] [INFO] [1796740123.168072510] [mission_node]: patrol paused
+[mission_exe-5] [INFO] [1796740123.168327971] [mission_node]: cancel sent for checkpoint 1
+[controller_exe-4] [INFO] [1796740123.168942266] [controller_node]: checkpoint 1: cancelled, 0.100 m from it
+[mission_exe-5] [INFO] [1796740123.169578111] [mission_node]: checkpoint 1: goal cancelled
+[mission_exe-5] [INFO] [1796740124.637524063] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740126.637562750] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[operator_exe-6] [INFO] [1796740127.167140164] [operator_node]: sent RESUME (operator resume) at 12.0 s
+[patrol_status_exe-2] [INFO] [1796740127.167489241] [patrol_status_node]: patrol resumed (operator resume)
+[mission_exe-5] [INFO] [1796740127.168032508] [mission_node]: patrol resumed
+[mission_exe-5] [INFO] [1796740127.168203859] [mission_node]: goal sent: checkpoint 1
+[controller_exe-4] [INFO] [1796740127.168490494] [controller_node]: goal: checkpoint 1 at (2.00, 0.00), heading 1.57 rad
+[mission_exe-5] [INFO] [1796740128.637414954] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740130.637613498] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[controller_exe-4] [INFO] [1796740131.384705653] [controller_node]: checkpoint 1: reached, 0.039 m from it
+[mission_exe-5] [INFO] [1796740131.385505003] [mission_node]: checkpoint 1 (room): clear, average 4.0 m
+[mission_exe-5] [INFO] [1796740131.385686900] [mission_node]: checkpoint 1: no objects
+[mission_exe-5] [INFO] [1796740131.385855668] [mission_node]: goal sent: checkpoint 2
+[controller_exe-4] [INFO] [1796740131.386226240] [controller_node]: goal: checkpoint 2 at (2.00, 2.00), heading 3.14 rad
+[mission_exe-5] [INFO] [1796740132.637611614] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740134.637609945] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[stand_in_robot_exe-1] [INFO] [1796740135.042260793] [stand_in_robot_node]: stand-in robot near checkpoint 2
+[mission_exe-5] [INFO] [1796740136.637592146] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740138.637621487] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[controller_exe-4] [INFO] [1796740140.634659678] [controller_node]: checkpoint 2: reached, 0.039 m from it
+[mission_exe-5] [INFO] [1796740140.635305310] [mission_node]: checkpoint 2 (room): blocked, average 0.6 m
+[mission_exe-5] [INFO] [1796740140.635402038] [mission_node]: checkpoint 2: no objects
+[mission_exe-5] [INFO] [1796740140.635867760] [mission_node]: goal sent: checkpoint 3
+[controller_exe-4] [INFO] [1796740140.636027605] [controller_node]: goal: checkpoint 3 at (0.00, 2.00), heading 1.57 rad
+[mission_exe-5] [INFO] [1796740140.637569987] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740142.637605883] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[stand_in_robot_exe-1] [INFO] [1796740144.292428658] [stand_in_robot_node]: stand-in robot near checkpoint 3
+[mission_exe-5] [INFO] [1796740144.637641239] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740146.637662839] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740148.637586277] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[controller_exe-4] [INFO] [1796740149.834674061] [controller_node]: checkpoint 3: reached, 0.039 m from it
+[mission_exe-5] [INFO] [1796740149.835270572] [mission_node]: checkpoint 3 (door): door closed, average 0.6 m
+[mission_exe-5] [INFO] [1796740149.835344277] [mission_node]: checkpoint 3: no objects
+[mission_exe-5] [INFO] [1796740149.835485897] [mission_node]: goal sent: checkpoint 4
+[controller_exe-4] [INFO] [1796740149.835795284] [controller_node]: goal: checkpoint 4 at (0.00, 4.00), heading 1.57 rad
+[mission_exe-5] [INFO] [1796740150.637595993] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[mission_exe-5] [INFO] [1796740152.637595407] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[stand_in_robot_exe-1] [INFO] [1796740153.542273006] [stand_in_robot_node]: stand-in robot near checkpoint 4
+[mission_exe-5] [INFO] [1796740154.637631096] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[controller_exe-4] [INFO] [1796740156.034679233] [controller_node]: checkpoint 4: reached, 0.039 m from it
+[mission_exe-5] [INFO] [1796740156.035321728] [mission_node]: checkpoint 4 (door): door open, average 4.0 m
+[mission_exe-5] [INFO] [1796740156.035394718] [mission_node]: checkpoint 4: no objects
+[mission_exe-5] [INFO] [1796740156.035423877] [mission_node]: patrol complete
+[mission_exe-5] [INFO] [1796740156.637587273] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[mission_exe-5] [INFO] [1796740158.637638566] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[mission_exe-5] [INFO] [1796740160.637643933] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[operator_exe-6] [INFO] [1796740161.804497732] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_exe-4] [INFO] [1796740161.804536858] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mission_exe-5] [INFO] [1796740161.804587681] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[checkpoint_frames_exe-3] [INFO] [1796740161.804630887] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[patrol_status_exe-2] [INFO] [1796740161.810438611] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[stand_in_robot_exe-1] [INFO] [1796740161.810541277] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [checkpoint_frames_exe-3]: process has finished cleanly [pid 101928]
+[INFO] [operator_exe-6]: process has finished cleanly [pid 101931]
+[INFO] [patrol_status_exe-2]: process has finished cleanly [pid 101927]
+[INFO] [stand_in_robot_exe-1]: process has finished cleanly [pid 101926]
+[INFO] [controller_exe-4]: process has finished cleanly [pid 101929]
+[mission_exe-5] [INFO] [1796740162.637800907] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [mission_exe-5]: process has finished cleanly [pid 101930]

@@ -45,6 +45,7 @@ TODO (B): Wrote, Tested, Reviewed.
 - `CMakeLists.txt`: `mission_exe`, and the fix for `main`, where the controller's dependency line was commented out and CMake did not parse (merge commit `ca32be9`).
 - `scan_cone.hpp`: written by Sai Aravind; I committed it (co-author line) after testing it in `mission_node`. PR #3.
 - `README.md`: the Run section and the Member C section (commit `8190f6b`).
+- `run_demo.sh` (R11): started from the team's Claude draft; I fixed the shutdown (Ctrl+C to the whole process group), the old-log race, the world check, the exit code and the summary. One world per run, log to `evidence/`.
 - Code merged through PR #5 (`mission` → `main`); README and CONTRIBUTIONS in the follow-up PR.
 
 ### Tested
@@ -53,6 +54,7 @@ TODO (B): Wrote, Tested, Reviewed.
 - Stand-in, by hand (no controller): resume, reached, pause, cancel, resume, obstacle, door, timeout → `clear 1, blocked 1, door open 1, not reached 1`, `patrol complete`.
 - Stand-in, full patrol with the controller: pause → cancel → resume → resend; all four checkpoints reached within 0.039 m; `patrol complete`.
 - Gazebo, patrol world and swapped world (`gui:=false`): every checkpoint within 0.038 m; door and room decisions correct in both worlds; objects within 0.02 m of the world file (see the README tables). Logs kept for `evidence/`.
+- `run_demo.sh`: `stand_in`, `patrol` and `patrol_doors_swapped` (`gui false`), all `exit 0`, no processes left running; logs in `evidence/`.
 
 ### Reviewed
 - `scan_cone.hpp` (Sai Aravind): checked the ±π wrap, `inf` handling and the empty scan before committing it.
@@ -63,4 +65,4 @@ TODO (B): Wrote, Tested, Reviewed.
 ## All (R11)
 
 - `run_demo.sh`, `README.md`, `CONTRIBUTIONS.md`.
-- TODO: `colcon build` with `-Wall -Wextra` and no warnings; the logs in `evidence/`.
+- `colcon build` with `-Wall -Wextra`: no warnings. Demo logs of the stand-in, patrol and swapped worlds in `evidence/` (`run_demo.sh`).
