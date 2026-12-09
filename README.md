@@ -9,7 +9,7 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 >
 > - **Sai Achyut Madhira:** TODO
 > - **Sai Aravind Chinthanippu:** TODO
-> - **Anirban Bhaumik:** TODO
+> - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` and `run_demo.sh` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
 
 ---
 
@@ -67,7 +67,40 @@ With `--symlink-install`, a change in a YAML file takes effect at the next launc
 
 ## Run
 
-TODO (C, R9 and R11): the launch files, Gazebo and `run_demo.sh`.
+### Week 1: stand-in robot (no Gazebo)
+
+```bash
+ros2 launch gp2_patrol stand_in_launch.py
+```
+
+Starts the GP1 stand-in robot and the five GP2 executables with `params_stand_in.yaml`. The operator sends RESUME at 3 s, PAUSE at 8 s and RESUME at 12 s; the mission logs one line per checkpoint and ends with `patrol complete`.
+
+### Week 2: Gazebo
+
+```bash
+ros2 launch gp2_patrol gp2_launch.py                                   # patrol world, Gazebo window
+ros2 launch gp2_patrol gp2_launch.py world:=patrol_doors_swapped       # doors 3 and 4 swapped
+ros2 launch gp2_patrol gp2_launch.py gui:=false                        # no window (less memory)
+```
+
+| Argument | Default | Values |
+|---|---|---|
+| `world` | `patrol` | `patrol`, `patrol_doors_swapped` |
+| `gui` | `true` | `true`, `false` |
+| `params_file` | `params_gazebo.yaml` | any YAML file with the same keys |
+
+- Gazebo takes about 40–60 s to start. The operator's times (RESUME at 10 s, PAUSE at 25 s, RESUME at 30 s) are simulation time, so they start with the Gazebo clock.
+- Stop with Ctrl+C. If `ps aux | grep "gz sim"` still shows a process afterwards, run `pkill -f "gz sim"`.
+
+### Demo
+
+```bash
+./run_demo.sh                              # patrol world, Gazebo window
+./run_demo.sh patrol_doors_swapped false   # swapped world, no window
+./run_demo.sh stand_in                     # Week 1 stand-in, no Gazebo
+```
+
+Runs one world, saves the full log to `evidence/demo_<world>.log`, stops 5 s after `patrol complete` (or after `MAX_S` seconds, default 600), and prints a summary: operator commands, pause/cancel/resend, each checkpoint decision, the objects found and the final patrol-log counts. Exit code 0 if the patrol completed, 1 otherwise. The logs of all three runs are in `evidence/`.
 
 ---
 
@@ -153,4 +186,44 @@ TODO (B): R4, R5 and R8, with the gains.
 
 ## Member C — Anirban Bhaumik: Mission, Launch Files, Logical Camera (R6, R9, R10)
 
-TODO (C): R6, R9 and R10, with the door and room ranges and the object positions.
+### R6: `mission_node`
+
+- **Goals one at a time.** `send_current_goal()` publishes one `CheckpointGoal` for `current_index_` and sets `goal_in_flight_`. The next goal is sent only from `result_callback`, once a result that is not `OUTCOME_CANCELLED` arrives, so the node never loops or sleeps. After the last checkpoint it logs `patrol complete`.
+- **Pause and resume.** On a pause, the node publishes `cancel_goal` if a goal is in flight. The controller answers `OUTCOME_CANCELLED`; `result_callback` clears `goal_in_flight_` but does not advance. On a resume there are two cases: if the cancelled result has already arrived, `status_callback` resends the same checkpoint; if it has not, `status_callback` waits and `result_callback` resends it when the result arrives and the patrol is no longer paused. Exactly one of the two callbacks resends.
+- **Executor.** `patrol_log_node`'s timer sleeps 1.5 s to simulate slow work. With a `MultiThreadedExecutor` of 2 threads, that sleep blocks only one thread, and `mission_node`'s callbacks keep running on the other. Each node has its own default mutually exclusive callback group, so callbacks of the same node never run at the same time and their state needs no mutex.
+- **Door and room decision.** The node averages the finite lidar ranges within ±`cone_half_angle_deg` of `scan_forward_angle_rad` (`average_cone_ranges()` in `scan_cone.hpp`, written by B). A door is closed if the average is at most `doorway_distance_m` + `door_tolerance_m`, otherwise open. A room is blocked if the average is below `blocked_range_m`, otherwise clear. With no finite range, a door is open and a room is clear. `OUTCOME_OBSTACLE` gives blocked; a timeout or rejection gives not reached. Beams are compared by angle (wrapped to ±π), so the cone works on the ROSbot, where straight ahead is ±π.
+
+### R9: launch files and tuning
+
+- `stand_in_launch.py`: the GP1 stand-in robot and the GP2 nodes with `params_stand_in.yaml`.
+- `gp2_launch.py`: includes `gp2_bringup/gp2_sim.launch.py` (`world`, `gui`) and starts the GP2 nodes with `params_gazebo.yaml`. No stand-in nodes.
+
+| Parameter | Value | Why |
+|---|---|---|
+| `door_tolerance_m` | 0.4 | Closed doors measured 1.5–1.6 m (limit 1.55 + 0.4 = 1.95 m); open doors 6.6 m |
+| `blocked_range_m` | 1.0 | Crate measured 0.6 m; clear rooms 12.0 m |
+
+Results (Gazebo, with the controller):
+
+| CP | Patrol world | Swapped world |
+|---|---|---|
+| 1 room | clear, 12.0 m | clear, 12.0 m |
+| 2 room | blocked, 0.6 m | blocked, 0.6 m |
+| 3 door | door closed, 1.6 m | door open, 6.6 m |
+| 4 door | door open, 6.6 m | door closed, 1.5 m |
+
+### R10: objects from the logical camera
+
+- **Filtering.** Each model in `logical_camera` is skipped if its name starts with one of `non_object_prefixes` (walls, pads, doors, floor, cameras, the robot). What remains are the objects.
+- **Recent image only.** An image older than `camera_max_age_s` is not used.
+- **Transform to `odom`.** `find_objects()` looks up `logical_camera_link` → `odom` in a tf2 `Buffer` (filled by a `TransformListener`) at the image's time stamp. If that time is not available yet, it falls back to the latest transform: the robot stands still at the checkpoint, so the pose is the same. Each object position is transformed with `tf2::doTransform` and added as a `DetectedObject`.
+- **Only at the checkpoint.** Objects are added after a door or room decision, not when the goal timed out or was rejected.
+
+| Object | Found (odom) | True (world file) | Error |
+|---|---|---|---|
+| fire_extinguisher (CP 1) | (7.61, 1.28) | (7.6, 1.3) | 0.02 m |
+| crate (CP 2) | (9.49, −2.40) | (9.5, −2.4) | 0.01 m |
+| person (CP 3) | (11.60, 1.45) | (11.6, 1.45) | 0.00 m |
+| spill (CP 4) | (3.59, 1.30) | (3.6, 1.3) | 0.01 m |
+
+All within the 0.1 m tolerance. The swapped world reports no fire_extinguisher or person, as expected.
