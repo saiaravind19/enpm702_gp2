@@ -178,16 +178,41 @@ ros2 run tf2_tools view_frames
 
 ---
 
-## Member B — Sai Aravind Chinthanippu: Controller (R4, R5, R8)
+### Member B: Sai Aravind Chinthanippu
+**Controller Node, Stop/Cancel/Timeout, and ROSbot in Gazebo (R4, R5, R8)**
 
-- Added controller node subscribing to topics from mission node `checkpoint_goal` `cancel_goal`.
-- Added P controller to publish the velocity commands to drive the robot around.
-- Scan based stop. 
-- Controller gains are stored in the config files.
-  ```bash
-    kp_linear: 0.8
-    kp_angular: 1.5
-  ```
+#### R4: Proportional Controller
+Implemented `controller_node` (`controller_node.hpp`, `controller_node.cpp`, `controller_node_main.cpp`), a 20 Hz control loop driven by `odometry/filtered` in the `odom` frame.
+
+- **Goal handling:** Unknown checkpoint IDs are rejected immediately with `OUTCOME_REJECTED`. A new goal replaces an active one, and the old goal ends with `OUTCOME_CANCELLED`.
+- **Angular velocity:** `angular.z = kp_angular * bearing_error`, clamped to `±max_angular_rps`.
+- **Linear velocity:** `linear.x = min(kp_linear * distance_left, max_linear_mps) * max(0.0, cos(bearing_error))`. The robot slows when it is not facing the target, which gives curved motion.
+- **Final alignment:** Within `distance_tolerance_m`, the robot stops driving and turns on the spot to `checkpoint.heading`.
+- **Reporting:** `CheckpointFeedback` is published at 2 Hz. `CheckpointResult` (`OUTCOME_REACHED`) is published once both the distance and yaw tolerances are met.
+
+#### R5: Obstacle Stop, Cancel & Timeout
+- **Startup wait:** The node waits for the first `odometry/filtered` pose (`has_pose_`) before driving or starting the `goal_timeout_s` clock (using `now()`). This accounts for Gazebo's ~40 s startup.
+- **Obstacle stop:** While driving, it averages the finite `scan` ranges within `±cone_half_angle_deg` around `scan_forward_angle_rad`. If the average falls below `stop_range_m`, it stops with `OUTCOME_OBSTACLE`.
+- **Cancel:** A message on `cancel_goal` publishes zero velocity and returns `OUTCOME_CANCELLED`. It does nothing when the robot is idle.
+- **Timeout:** If a goal runs longer than `goal_timeout_s` (90 s), the node stops and publishes `OUTCOME_TIMED_OUT`.
+
+#### R8: ROSbot in Gazebo
+- **Velocity message type:** When `cmd_vel_stamped` is `true`, the node publishes `geometry_msgs/msg/TwistStamped` on `cmd_vel` in `base_link` with `header.stamp = now()`. When `false`, it publishes `Twist` for the GP1 stand-in robot.
+- **Lidar alignment:** `scan_forward_angle_rad` is set to `±π` (`3.14159265` rad) because the ROSbot lidar frame is rotated 180°.
+
+#### Controller Parameters
+| Parameter | Gazebo (ROSbot) | Stand-in robot |
+|-----------|-----------------|----------------|
+| `cmd_vel_stamped` | `true` (`TwistStamped`) | `false` (`Twist`) |
+| `kp_linear` | 0.8 | 0.8 |
+| `kp_angular` | 1.5 | 1.5 |
+| `max_linear_mps` | 0.5 | 0.5 |
+| `max_angular_rps` | 1.0 | 1.0 |
+| `distance_tolerance_m` | 0.04 | 0.04 |
+| `yaw_tolerance_rad` | 0.025 | 0.025 |
+| `stop_range_m` | 0.35 | 0.35 |
+| `goal_timeout_s` | 90.0 | 90.0 |
+
 
 ---
 
