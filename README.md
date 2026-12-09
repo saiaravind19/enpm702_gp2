@@ -8,7 +8,8 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 > The first version of the GP2 code in this repository was drafted with Claude (Anthropic), starting from our GP1 code, the GP2 starter and the assignment page.
 >
 > - **Sai Achyut Madhira:** TODO
-> - **Sai Aravind Chinthanippu:** TODO
+> - **Sai Aravind Chinthanippu:**
+> - I used Gemini to frame my sentences for code documentation and updating the readme.
 > - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` and `run_demo.sh` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
 
 ---
@@ -178,8 +179,7 @@ ros2 run tf2_tools view_frames
 
 ---
 
-### Member B: Sai Aravind Chinthanippu
-**Controller Node, Stop/Cancel/Timeout, and ROSbot in Gazebo (R4, R5, R8)**
+### Member B: Sai Aravind Chinthanippu - R4, R5, R8
 
 #### R4: Proportional Controller
 Implemented `controller_node` (`controller_node.hpp`, `controller_node.cpp`, `controller_node_main.cpp`), a 20 Hz control loop driven by `odometry/filtered` in the `odom` frame.
