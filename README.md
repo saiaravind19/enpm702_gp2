@@ -180,7 +180,14 @@ ros2 run tf2_tools view_frames
 
 ## Member B — Sai Aravind Chinthanippu: Controller (R4, R5, R8)
 
-TODO (B): R4, R5 and R8, with the gains.
+- Added controller node subscribing to topics from mission node `checkpoint_goal` `cancel_goal`.
+- Added P controller to publish the velocity commands to drive the robot around.
+- Scan based stop. 
+- Controller gains are stored in the config files.
+  ```bash
+    kp_linear: 0.8
+    kp_angular: 1.5
+  ```
 
 ---
 

@@ -166,7 +166,7 @@ private:
     rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr twist_publisher_{};                ///< /cmd_vel (stand-in)
     rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr twist_stamped_publisher_{}; ///< /cmd_vel (ROSbot)
 
-    // Parameters (see the YAML files).
+
     std::vector<Checkpoint> checkpoints_{};  ///< The checkpoint table.
     double kp_linear_{0.0};                  ///< Linear gain (1/s).
     double kp_angular_{0.0};                 ///< Angular gain (1/s).
