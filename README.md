@@ -48,7 +48,7 @@ The workspace also holds `gp2_bringup` and the ROSbot packages from the course r
 
 ## Build
 
-Clone this repository into the `src/` folder of a workspace containing `rosbos` and `gp2_bringup`.
+Clone this repository into the `src/` folder of a workspace containing `rosbot` and `gp2_bringup`.
 ```bash
 git clone git@github.com:saiaravind19/enpm702_gp2.git
 ```
@@ -64,7 +64,7 @@ source install/setup.bash
 > - `rosdep` needs `sudo rosdep init` and `rosdep update` once per computer (see the course page ROSbot Simulation).
 > - `gp2_patrol/CMakeLists.txt` also adds `-pedantic-errors -Wshadow` (the course flags).
 > - With `--symlink-install`, a change in a YAML file takes effect at the next launch with no rebuild. You can also pass a file with `params_file:=`.
-> - For Week 1 testing , we initially used `stand_in_robot_exe` from GP1 , so the workspace should includes our GP1 package for `stand_in_launhc.py` to work .
+> - For Week 1 testing , we initially used `stand_in_robot_exe` from GP1 , so the workspace should include our GP1 package for `stand_in_launch.py` to work .
 
 ---
 
