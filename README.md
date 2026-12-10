@@ -7,9 +7,8 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 > **TODO before submission: each member writes their own line.**
 > The first version of the GP2 code in this repository was drafted with Claude (Anthropic), starting from our GP1 code, the GP2 starter and the assignment page.
 >
-> - **Sai Achyut Madhira:** TODO
-> - **Sai Aravind Chinthanippu:**
-> - I used Gemini to frame my sentences for code documentation and updating the readme.
+> - **Sai Aravind Chinthanippu:** I use gpt for verifying my code documentation and framing it. I also used to review my code against the requirements.
+> - **Sai Achyut Madhira:** I used Claude for explaining the problem statement, It has been key support to navigate git space, since it was my first time using git. I have run to many problems, which it has helped me navigate. I used Claude as a debugging tool and to verify if my code is upto spec.
 > - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` and `run_demo.sh` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
 
 ---
@@ -179,7 +178,7 @@ ros2 run tf2_tools view_frames
 
 ---
 
-### Member B: Sai Aravind Chinthanippu - R4, R5, R8
+## Member B: Sai Aravind Chinthanippu - R4, R5, R8
 
 #### R4: Proportional Controller
 Implemented `controller_node` (`controller_node.hpp`, `controller_node.cpp`, `controller_node_main.cpp`), a 20 Hz control loop driven by `odometry/filtered` in the `odom` frame.
