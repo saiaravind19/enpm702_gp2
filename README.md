@@ -56,12 +56,10 @@ rosdep install --from-paths src --ignore-src -y     # the ROSbot's dependencies,
 colcon build --symlink-install --cmake-args -DCMAKE_CXX_FLAGS="-Wall -Wextra"
 source install/setup.bash
 ```
-
-`rosdep` needs `sudo rosdep init` and `rosdep update` once per computer (see the course page ROSbot Simulation).
-
-`gp2_patrol/CMakeLists.txt` also adds `-pedantic-errors -Wshadow` (the course flags).
-
-With `--symlink-install`, a change in a YAML file takes effect at the next launch with no rebuild. You can also pass a file with `params_file:=...`.
+> [!Note]
+> - `rosdep` needs `sudo rosdep init` and `rosdep update` once per computer (see the course page ROSbot Simulation).
+> - `gp2_patrol/CMakeLists.txt` also adds `-pedantic-errors -Wshadow` (the course flags).
+> - With `--symlink-install`, a change in a YAML file takes effect at the next launch with no rebuild. You can also pass a file with `params_file:=...`.
 
 ---
 
