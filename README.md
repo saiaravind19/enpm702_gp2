@@ -42,7 +42,7 @@ enpm702_gp2/
 ```
 
 The workspace also holds `gp2_bringup` and the ROSbot packages from the course repository.
-For Week 1 it also holds `gp1_patrol` and `gp1_interfaces` from GP1, for the stand-in robot.
+
 
 ---
 
