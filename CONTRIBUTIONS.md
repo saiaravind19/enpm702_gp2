@@ -2,11 +2,6 @@
 
 What each member wrote, tested and reviewed. Commit hashes refer to the team repository.
 
-> TODO before submission: each member checks their section, fills in **Tested** and
-> **Reviewed** with what they actually did, and adds commit or PR references.
-> The first draft of the code was made with Claude (see the AI disclosure in `README.md`).
-
----
 
 ## Sai Achyut Madhira — Role A (R1, R2, R3, R7)
 
@@ -32,7 +27,25 @@ What each member wrote, tested and reviewed. Commit hashes refer to the team rep
 
 ## Sai Aravind Chinthanippu — Role B (R4, R5, R8)
 
-TODO (B): Wrote, Tested, Reviewed.
+
+### Wrote
+- controller_node (.hpp, .cpp) and controller_main.cpp (controller_exe).
+- Added subscribers for checkpoint_goal, odometry/filtered, scan, and cancel_goal.
+- Added publishers for cmd_vel (TwistStamped), checkpoint_feedback, and checkpoint_result.
+- Implemented the proportional controller with pose and yaw feedback from odometry/filtered to drive to each checkpoint's (x, y) position and final heading.
+- Implemented obstacle stopping from scan, goal cancellation from cancel_goal, and drive timeout handling.
+- Updated CMakeLists.txt to build controller_exe.
+
+### Tested
+- Standalone launch file testing for controller_node parameter loading and remappings in isolation.
+- Tested proportional control driving and heading alignment against the Week 1 stand_in_robot_node in the terminal using ros2 topic pub on checkpoint_goal and echoing cmd_vel, checkpoint_feedback, and checkpoint_result.
+- Verified obstacle stopping on scan, goal cancellation via cancel_goal, and drive timeout behavior during standalone and Week 1 integration runs.
+- Tested the entire system in Gazebo with the Husarion ROSbot across both required worlds.
+
+### Reviewed
+- Reviewed PRs from A and c and merged to main.
+- Validated end to end after the dev is completed before merging to main.
+
 
 ---
 
