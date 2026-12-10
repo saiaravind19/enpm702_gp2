@@ -48,7 +48,10 @@ The workspace also holds `gp2_bringup` and the ROSbot packages from the course r
 
 ## Build
 
-Clone this repository into the `src/` folder of a workspace, then from the workspace root:
+Clone this repository into the `src/` folder of a workspace containing `rosbost` and `gp2_bringup`.
+```bash
+git clone git@github.com:saiaravind19/enpm702_gp2.git
+```
 
 ```bash
 source /opt/ros/jazzy/setup.bash
