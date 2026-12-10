@@ -181,7 +181,7 @@ ros2 run tf2_tools view_frames
 ## Member B: Sai Aravind Chinthanippu - R4, R5, R8
 
 #### R4: Proportional Controller
-Implemented `controller_node` (`controller_node.hpp`, `controller_node.cpp`, `controller_node_main.cpp`), a 20 Hz control loop driven by `odometry/filtered` in the `odom` frame.
+Implemented `controller_node` (`controller_node.hpp`, `controller_node.cpp`, `controller_main.cpp`), a 20 Hz control loop driven by `odometry/filtered` in the `odom` frame.
 
 - **Goal handling:** Unknown checkpoint IDs are rejected immediately with `OUTCOME_REJECTED`. A new goal replaces an active one, and the old goal ends with `OUTCOME_CANCELLED`.
 - **Angular velocity:** `angular.z = kp_angular * bearing_error`, clamped to `±max_angular_rps`.
