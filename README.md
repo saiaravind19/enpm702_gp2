@@ -6,7 +6,7 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 
 > - **Sai Aravind Chinthanippu:** I use gpt for verifying my code documentation and framing it. I also used to review my code against the requirements.
 > - **Sai Achyut Madhira:** I used Claude for explaining the problem statement, It has been key support to navigate git space, since it was my first time using git. I have run to many problems, which it has helped me navigate. I used Claude as a debugging tool and to verify if my code is upto spec.
-> - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` and `run_demo.sh` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
+> - **Anirban Bhaumik:** I used Claude to explain ROS 2 executors and callback groups, tf2, launch files, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). Claude also helped draft the wording of my README section, which I edited.
 
 ---
 
@@ -61,7 +61,7 @@ source install/setup.bash
 > - `rosdep` needs `sudo rosdep init` and `rosdep update` once per computer (see the course page ROSbot Simulation).
 > - `gp2_patrol/CMakeLists.txt` also adds `-pedantic-errors -Wshadow` (the course flags).
 > - With `--symlink-install`, a change in a YAML file takes effect at the next launch with no rebuild. You can also pass a file with `params_file:=`.
-> - For Week 1 testing , we initially used `stand_in_robot_exe` from GP1 , so the workspace should include our GP1 package for `stand_in_launch.py` to work .
+> - For Week 1 testing, we initially used `stand_in_robot_exe` from GP1, so the workspace should include our GP1 package for `stand_in_launch.py` to work.
 
 ---
 
