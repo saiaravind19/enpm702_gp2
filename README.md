@@ -52,6 +52,7 @@ Clone this repository into the `src/` folder of a workspace containing `rosbost`
 ```bash
 git clone git@github.com:saiaravind19/enpm702_gp2.git
 ```
+To build the repo run the following in the `src` directory.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
