@@ -54,7 +54,6 @@ public:
           odometry_subscription_{create_subscription<nav_msgs::msg::Odometry>(
               "odometry/filtered", 10,
               std::bind(&ControllerNode::odometry_callback, this, std::placeholders::_1))},
-          // best effort: works with a reliable or a best-effort lidar publisher
           scan_subscription_{create_subscription<sensor_msgs::msg::LaserScan>(
               "scan", rclcpp::SensorDataQoS(),
               std::bind(&ControllerNode::scan_callback, this, std::placeholders::_1))},
