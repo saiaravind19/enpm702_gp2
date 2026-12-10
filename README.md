@@ -7,8 +7,8 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 > **TODO before submission: each member writes their own line.**
 > The first version of the GP2 code in this repository was drafted with Claude (Anthropic), starting from our GP1 code, the GP2 starter and the assignment page.
 >
-> - **Sai Achyut Madhira:** TODO
-> - **Sai Aravind Chinthanippu:** TODO
+> - **Sai Aravind Chinthanippu:** I use gpt for verifying my code documentation and framing it. I also used to review my code against the requirements.
+> - **Sai Achyut Madhira:** I used Claude for explaining the problem statement, It has been key support to navigate git space, since it was my first time using git. I have run to many problems, which it has helped me navigate. I used Claude as a debugging tool and to verify if my code is upto spec.
 > - **Anirban Bhaumik:** I used Claude (Anthropic) to explain ROS 2 executors and callback groups, tf2, launch files and git merge/conflict concepts, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). My `mission_node` and `run_demo.sh` started from the team's Claude draft, which I read, fixed and tested in both worlds. Claude also helped draft the wording of my README section, which I edited.
 
 ---
@@ -178,9 +178,40 @@ ros2 run tf2_tools view_frames
 
 ---
 
-## Member B — Sai Aravind Chinthanippu: Controller (R4, R5, R8)
+## Member B: Sai Aravind Chinthanippu - R4, R5, R8
 
-TODO (B): R4, R5 and R8, with the gains.
+#### R4: Proportional Controller
+Implemented `controller_node` (`controller_node.hpp`, `controller_node.cpp`, `controller_node_main.cpp`), a 20 Hz control loop driven by `odometry/filtered` in the `odom` frame.
+
+- **Goal handling:** Unknown checkpoint IDs are rejected immediately with `OUTCOME_REJECTED`. A new goal replaces an active one, and the old goal ends with `OUTCOME_CANCELLED`.
+- **Angular velocity:** `angular.z = kp_angular * bearing_error`, clamped to `±max_angular_rps`.
+- **Linear velocity:** `linear.x = min(kp_linear * distance_left, max_linear_mps) * max(0.0, cos(bearing_error))`. The robot slows when it is not facing the target, which gives curved motion.
+- **Final alignment:** Within `distance_tolerance_m`, the robot stops driving and turns on the spot to `checkpoint.heading`.
+- **Reporting:** `CheckpointFeedback` is published at 2 Hz. `CheckpointResult` (`OUTCOME_REACHED`) is published once both the distance and yaw tolerances are met.
+
+#### R5: Obstacle Stop, Cancel & Timeout
+- **Startup wait:** The node waits for the first `odometry/filtered` pose (`has_pose_`) before driving or starting the `goal_timeout_s` clock (using `now()`). This accounts for Gazebo's ~40 s startup.
+- **Obstacle stop:** While driving, it averages the finite `scan` ranges within `±cone_half_angle_deg` around `scan_forward_angle_rad`. If the average falls below `stop_range_m`, it stops with `OUTCOME_OBSTACLE`.
+- **Cancel:** A message on `cancel_goal` publishes zero velocity and returns `OUTCOME_CANCELLED`. It does nothing when the robot is idle.
+- **Timeout:** If a goal runs longer than `goal_timeout_s` (90 s), the node stops and publishes `OUTCOME_TIMED_OUT`.
+
+#### R8: ROSbot in Gazebo
+- **Velocity message type:** When `cmd_vel_stamped` is `true`, the node publishes `geometry_msgs/msg/TwistStamped` on `cmd_vel` in `base_link` with `header.stamp = now()`. When `false`, it publishes `Twist` for the GP1 stand-in robot.
+- **Lidar alignment:** `scan_forward_angle_rad` is set to `±π` (`3.14159265` rad) because the ROSbot lidar frame is rotated 180°.
+
+#### Controller Parameters
+| Parameter | Gazebo (ROSbot) | Stand-in robot |
+|-----------|-----------------|----------------|
+| `cmd_vel_stamped` | `true` (`TwistStamped`) | `false` (`Twist`) |
+| `kp_linear` | 0.8 | 0.8 |
+| `kp_angular` | 1.5 | 1.5 |
+| `max_linear_mps` | 0.5 | 0.5 |
+| `max_angular_rps` | 1.0 | 1.0 |
+| `distance_tolerance_m` | 0.04 | 0.04 |
+| `yaw_tolerance_rad` | 0.025 | 0.025 |
+| `stop_range_m` | 0.35 | 0.35 |
+| `goal_timeout_s` | 90.0 | 90.0 |
+
 
 ---
 

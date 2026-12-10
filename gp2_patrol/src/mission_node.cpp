@@ -109,6 +109,7 @@ void MissionNode::send_current_goal() {
     }
     gp2_interfaces::msg::CheckpointGoal goal{};
     goal.header.stamp = now();
+    goal.header.frame_id = "odom";
     goal.checkpoint_id = checkpoints_[current_index_].id;
     goal_publisher_->publish(goal);
     goal_in_flight_ = true;
@@ -126,6 +127,7 @@ void MissionNode::inspect(const Checkpoint &checkpoint, std::uint8_t outcome) {
 
     InspectionReport report{};
     report.header.stamp = now();
+    report.header.frame_id= "odom";
     report.checkpoint_id = checkpoint.id;
     report.range_m = ahead_m.has_value() ? static_cast<float>(*ahead_m)
                                          : std::numeric_limits<float>::infinity();

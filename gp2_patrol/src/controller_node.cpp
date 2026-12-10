@@ -70,20 +70,16 @@ void ControllerNode::load_parameters() {
 void ControllerNode::goal_callback(const gp2_interfaces::msg::CheckpointGoal &goal) {
     const std::optional<Checkpoint> checkpoint{find_checkpoint(checkpoints_, goal.checkpoint_id)};
     if (!checkpoint.has_value()) {
-        // no checkpoint with this id: answer at once, leave any running goal alone
         publish_result(goal.checkpoint_id, CheckpointResult::OUTCOME_REJECTED,
                        std::numeric_limits<float>::quiet_NaN());
         return;
     }
     if (goal_.has_value()) {
-        // a new goal replaces the running one, which gets its one result
-        RCLCPP_INFO(get_logger(), "goal for checkpoint %u replaces checkpoint %u",
-                    checkpoint->id, goal_->checkpoint.id);
+        RCLCPP_INFO(get_logger(), "goal for checkpoint %u replaces checkpoint %u",checkpoint->id, goal_->checkpoint.id);
         finish_goal(CheckpointResult::OUTCOME_CANCELLED);
     }
     goal_ = ActiveGoal{*checkpoint, std::nullopt, false};
-    RCLCPP_INFO(get_logger(), "goal: checkpoint %u at (%.2f, %.2f), heading %.2f rad",
-                checkpoint->id, checkpoint->x, checkpoint->y, checkpoint->heading);
+    RCLCPP_INFO(get_logger(), "goal: checkpoint %u at (%.2f, %.2f), heading %.2f rad",checkpoint->id, checkpoint->x, checkpoint->y, checkpoint->heading);
     if (!has_pose_) {
         RCLCPP_INFO(get_logger(), "waiting for the first pose on odometry/filtered");
     }
@@ -91,9 +87,9 @@ void ControllerNode::goal_callback(const gp2_interfaces::msg::CheckpointGoal &go
 
 void ControllerNode::cancel_callback(const std_msgs::msg::Empty &) {
     if (!goal_.has_value()) {
-        return;  // a cancel with no goal running does nothing
+        return;
     }
-    finish_goal(CheckpointResult::OUTCOME_CANCELLED);  // publishes a zero velocity first
+    finish_goal(CheckpointResult::OUTCOME_CANCELLED);
 }
 
 void ControllerNode::odometry_callback(const nav_msgs::msg::Odometry &odometry) {
@@ -138,9 +134,6 @@ void ControllerNode::control_callback() {
     if (!goal_.has_value() || !has_pose_) {
         return;  // nothing to do, or no pose yet (Gazebo can take 40 s to start)
     }
-
-    // R5: the timeout counts on the node clock (simulation time in Gazebo) from
-    // the first tick that has both a goal and a pose
     const rclcpp::Time time_now{now()};
     if (!goal_->start_time.has_value()) {
         goal_->start_time = time_now;
@@ -153,7 +146,6 @@ void ControllerNode::control_callback() {
     const Checkpoint &checkpoint{goal_->checkpoint};
     const double distance_m{compute_distance_to_goal()};
 
-    // R4 step 3: within the distance tolerance, stop driving and turn on the spot
     if (!goal_->turning_to_heading && distance_m <= distance_tolerance_m_) {
         goal_->turning_to_heading = true;
     }
@@ -168,16 +160,13 @@ void ControllerNode::control_callback() {
             finish_goal(CheckpointResult::OUTCOME_REACHED);
             return;
         }
-        // the heading is right but the robot slid out of the tolerance: drive back
         goal_->turning_to_heading = false;
     }
 
-    // R4 steps 1 and 2: both commands at once, so the robot drives a curve
     const double bearing_error_rad{
         angle_difference(bearing_between(x_m_, y_m_, checkpoint.x, checkpoint.y), yaw_rad_)};
     const double angular_rps{
         std::clamp(kp_angular_ * bearing_error_rad, -max_angular_rps_, max_angular_rps_)};
-    // pointing away (|error| > 90 degrees): cos < 0, so turn on the spot
     const double linear_mps{std::min(kp_linear_ * distance_m, max_linear_mps_) *
                             std::max(0.0, std::cos(bearing_error_rad))};
     publish_velocity(linear_mps, angular_rps);
@@ -189,6 +178,7 @@ void ControllerNode::feedback_callback() {
     }
     gp2_interfaces::msg::CheckpointFeedback feedback{};
     feedback.header.stamp = now();
+    feedback.header.frame_id="odom";
     feedback.checkpoint_id = goal_->checkpoint.id;
     feedback.distance_left_m = static_cast<float>(compute_distance_to_goal());
     feedback.heading_error_rad = static_cast<float>(compute_heading_error_to_goal());
@@ -210,6 +200,7 @@ void ControllerNode::publish_result(std::uint32_t checkpoint_id, std::uint8_t ou
                                    float final_distance_m) {
     CheckpointResult result{};
     result.header.stamp = now();
+    result.header.frame_id="odom";
     result.checkpoint_id = checkpoint_id;
     result.outcome = outcome;
     result.final_distance_m = final_distance_m;
@@ -222,6 +213,7 @@ void ControllerNode::publish_velocity(double linear_mps, double angular_rps) {
     if (twist_stamped_publisher_) {
         geometry_msgs::msg::TwistStamped command{};
         command.header.stamp = now();  // R8: the ROSbot needs the header stamp
+        command.header.frame_id="base_link";
         command.twist.linear.x = linear_mps;
         command.twist.angular.z = angular_rps;
         twist_stamped_publisher_->publish(command);
