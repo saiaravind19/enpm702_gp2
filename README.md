@@ -30,15 +30,15 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 enpm702_gp2/
 ├── README.md
 ├── CONTRIBUTIONS.md
-├── run_demo.sh                    # one world, saves evidence/demo_<world>.log
+├── run_demo.sh                    
 ├── evidence/
-├── gp2_interfaces/                # 7 messages
+├── gp2_interfaces/               
 │   └── msg/
 └── gp2_patrol/
-    ├── config/                    # params_stand_in.yaml, params_gazebo.yaml
-    ├── include/gp2_patrol/        # *_node.hpp, checkpoints.hpp, scan_cone.hpp, geometry.hpp
-    ├── src/                       # *_node.cpp, *_main.cpp
-    └── launch/                    # gp2_launch.py, stand_in_launch.py
+    ├── config/                    
+    ├── include/gp2_patrol/       
+    ├── src/                      
+    └── launch/                    
 ```
 
 The workspace also holds `gp2_bringup` and the ROSbot packages from the course repository.
