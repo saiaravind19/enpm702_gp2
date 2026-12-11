@@ -38,7 +38,7 @@ ament_target_dependencies(patrol_status_exe rclcpp gp2_interfaces)
 add_executable(operator_exe src/operator_main.cpp src/operator_node.cpp)
 ament_target_dependencies(operator_exe rclcpp gp2_interfaces)
 
-# TODO (R4): needs controller_main.cpp and controller_node.cpp.
+# R4: the controller.
 add_executable(controller_exe src/controller_main.cpp src/controller_node.cpp)
 ament_target_dependencies(controller_exe rclcpp geometry_msgs nav_msgs
   sensor_msgs std_msgs gp2_interfaces)

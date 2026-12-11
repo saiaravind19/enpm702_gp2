@@ -6,22 +6,34 @@ What each member wrote, tested and reviewed. Commit hashes refer to the team rep
 ## Sai Achyut Madhira — Role A (R1, R2, R3, R7)
 
 ### Wrote
-- TODO: say what you wrote yourself and what came from the Claude draft (see the AI disclosure).
+- The code of role A comes from the team's first draft. I took it into the
+  repo one part at a time in seven commits, wrote all the comments myself (message fields, YAML files, Doxygen
+  blocks), and fixed what broke on the way (the `PatrolCommand` header and `reason` field, the YAML indentation).
+  Commits `61b6707`, `2442d7d`, `977ecd3` (PR #1); `25051a7`, `1e108ab`, `d0ca103`, `14bf81d` (PR #2).
   The files of role A:
   - `gp2_interfaces`: the seven messages (`InspectionReport` and `PatrolCommand` from GP1's `InspectionReport` and `StopCommand`), the `CMakeLists.txt` list, the maintainers in both `package.xml` files.
   - `config/params_stand_in.yaml`, `config/params_gazebo.yaml`, `include/gp2_patrol/checkpoints.hpp` (`declare_checkpoints()`).
   - `patrol_status_node` (`.hpp`, `.cpp`) and `patrol_status_main.cpp` (`patrol_status_exe`).
   - `operator_node` (`.hpp`, `.cpp`) and `operator_main.cpp` (`operator_exe`).
   - `checkpoint_frames_node` (`.hpp`, `.cpp`) and `checkpoint_frames_main.cpp` (`checkpoint_frames_exe`).
+- My README section (Member A), from the same draft.
 
 ### Tested
-- TODO: `ros2 interface show` of each message.
-- TODO: `ros2 param get` on two nodes; a changed YAML value with no rebuild.
-- TODO: `ros2 topic pub` of PAUSE and RESUME with `ros2 topic echo /patrol_status`.
-- TODO: `tf2_echo base_link checkpoint_2` and `view_frames`.
+- `colcon build` after every step and on the final `main`: both packages, no warnings.
+- `ros2 interface show` of all seven messages.
+- R2: `ros2 param get ... x` on `checkpoint_frames_node` and `controller_node` gives the same table; a changed
+  `x` in `params_stand_in.yaml` took effect with no rebuild; an integer array is refused at start-up
+  (`InvalidParameterTypeException`).
+- R3: `operator_exe` with `params_stand_in.yaml` sent RESUME, PAUSE, RESUME at 3.1, 8.0 and 12.1 s, and
+  `patrol_status_exe` logged each one with its reason; an unknown command (7) is ignored; `patrol_status` at 2.000 Hz.
+- R7: `checkpoint_frames_exe` broadcasts the four frames; `tf2_echo odom checkpoint_2` gives (2.0, 2.0, 0.0)
+  with a yaw of ±π and only z and w set in the quaternion.
 
 ### Reviewed
-- TODO
+- sai_A's first draft of the whole system, with Claude, before anything was committed: found the A and B roles
+  swapped in the README, CONTRIBUTIONS and `@author` tags (`roles.patch`), and a missed short scan in the
+  controller's R5 check; wrote the handoff with the merge order.
+- PRs #1 and #2 were reviewed and merged by sai_A.
 
 ---
 
