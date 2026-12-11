@@ -54,8 +54,6 @@ add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
   src/checkpoint_frames_node.cpp)
 ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
 
-# Install the five executables so ros2 run and ros2 launch can find them.
-# B adds controller_exe, C adds mission_exe.
 install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe controller_exe
   mission_exe
   DESTINATION lib/${PROJECT_NAME})
