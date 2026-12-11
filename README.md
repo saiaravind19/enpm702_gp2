@@ -5,7 +5,7 @@ ENPM702, Fall 2026 · ROS 2 Jazzy · Gazebo Harmonic · C++ (`rclcpp`)
 ## AI Tool Disclosure
 
 > - **Sai Aravind Chinthanippu:** I use gpt for verifying my code documentation and framing it. I also used to review my code against the requirements.
-> - > - **Sai Achyut Madhira:** The code of my part (R1, R2, R3, R7) and my README section came from the team's first draft, reviewed and debugged extensively with Claude. I committed it in steps, wrote all the comments myself and ran the tests. I also used Claude to explain the problem statement, to learn git and get through the problems I ran into, as a debugging tool, and to check my code against the spec.
+> - **Sai Achyut Madhira:** The code of my part (R1, R2, R3, R7) and my README section came from the team's first draft, reviewed and debugged extensively with Claude. I committed it in steps, wrote all the comments myself and ran the tests. I also used Claude to explain the problem statement, to learn git and get through the problems I ran into, as a debugging tool, and to check my code against the spec.
 > - **Anirban Bhaumik:** I used Claude to explain ROS 2 executors and callback groups, tf2, launch files, to review my code against the spec, and to suggest debugging and test steps (testing `mission_node` against the stand-in by publishing results by hand, and running Gazebo headless). Claude also helped draft the wording of my README section, which I edited.
 
 ---
